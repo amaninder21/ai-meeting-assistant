@@ -1,0 +1,26 @@
+# ===========================================================================
+# Root safety net. Each sub-project (backend/, frontend/) also has its own
+# .gitignore, but this guarantees secrets and build junk are NEVER uploaded.
+# ===========================================================================
+
+# Secrets — NEVER commit these
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.local
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+.next/
+**/.next/
+out/
+
+# Logs & OS files
+*.log
+.DS_Store
