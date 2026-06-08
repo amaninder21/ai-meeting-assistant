@@ -165,34 +165,6 @@ Open <http://localhost:3000>.
 
 ---
 
-## Deployment
-
-### Backend → Render
-
-1. Push this repo to GitHub.
-2. On [Render](https://render.com), create a **New Web Service** from the repo.
-3. Settings:
-   - **Root Directory:** `backend`
-   - **Build Command:** `npm install && npm run build`
-   - **Start Command:** `npm start`
-4. Add environment variables: `ANTHROPIC_API_KEY`, `GROQ_API_KEY`,
-   `MONGODB_URI` (use a MongoDB Atlas URI in production), `PORT` (Render sets
-   this automatically — the code reads `process.env.PORT`), and
-   `CLIENT_ORIGIN` (your Vercel URL, e.g. `https://your-app.vercel.app`).
-5. Deploy. Note the service URL (e.g. `https://your-api.onrender.com`).
-
-### Frontend → Vercel
-
-1. On [Vercel](https://vercel.com), import the repo.
-2. Set **Root Directory** to `frontend`.
-3. Add environment variable `NEXT_PUBLIC_API_URL` = your Render backend URL.
-4. Deploy.
-
-After deploying, update the backend's `CLIENT_ORIGIN` to the final Vercel URL so
-CORS allows it.
-
----
-
 ## Notes & Limitations
 
 - **Speaker labels are approximate.** Whisper does not do true diarization; we
@@ -204,7 +176,3 @@ CORS allows it.
   Anthropic. Check each provider's current limits/pricing.
 
 ---
-
-## License
-
-MIT — use it freely for learning and your portfolio.
